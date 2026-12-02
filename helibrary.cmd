@@ -39,13 +39,13 @@ if ("$charactername" = "Sorhhn") then
   var healbotname Maorn
   
   var storage haversack  
-  var workroom 264
+  var workroom 288
   var deedmaterials YES
 }
 if ("$charactername" = "Selmoren") then
 {
   var healbot YES
-  var healbotroom 204
+  var healbotroom 181
   var healbotname Maorn
 
   var workroom 264
@@ -142,11 +142,16 @@ var commonleathers amber-scale|antelope-skin|azure-scale|badger-pelt|bison-hide|
 var commonmetals brass|bronze|coal|copper|covellite|highsteel|iron|lead|nickel|oravir|pewter|platinum|silver|steel|tin|gold|zinc
 var commonstones alabaster|andesite|basalt|breccia|dolomite|gabbro|granite|jade|limestone|marble|obsidian|onyx|pumice|quartzite|sandstone|schist|serpentine|soapstone|travertine
 var commonwoods alder|apple|ash|aspen|balsa|bamboo|birch|cedar|cypress|elm|fir|hemlock|larch|mahogany|mangrove|maple|moabi|oak|pine|spruce|teak|walnut|willow
-var commonmats |%commonbones|%commoncloths|%commonleathers|%commonmetals|%commonstones|%commonwoods|%raremetalsbad|%rarewoodsbad|%rarestonesbad
+var commonmats |%commonbones|%commoncloths|%commonleathers|%commonmetals|%commonstones|%commonwoods|
 
-var rarewoodsbad ebony|lelori
+var rareclothsbad khaddar|bourde|electroweave|jaspe
+var rarebonesbad desumos-bone|horse-bone
+var rareleathersbad arzumos-pelt|bear-pelt|black-leucro|brown_scale|cougar-skin|damaska-skin|firecat-skin|jaguar-pelt|rat-pelt|seal-pelt|shalswar-hide
+var rarehaveenough desumos-bone|droluger-hide|khaddar|niello|ruazin wool
+var rarewoodsbad ebony|kapok|lelori|rosewood
 var rarestonesbad
 var raremetalsbad darkstone|electrum|lumium|niniam|muracite
+var excludemats |%raremetalsbad|%rarewoodsbad|%rarestonesbad|%rareclothsbad|%rareleathersbad|%rarebonesbad|%rarehaveenough|
 
 action var winpercentage %totalprizes; math winpercentage / %totalattempts; math winpercentage * 100; var keptpercentage %prizeskept; math keptpercentage / %totalattempts; math keptpercentage * 100; var costperkeptprize %totalspent; math costperkeptprize / %prizeskept; put #echo >Log Yellow [%scripttag] TotalAttempts: %totalattempts -- TotalPrizes: %totalprizes -- PrizesKept: %prizeskept.  TotalSpent: %totalspent // WinPercentage: %winpercentage% -- KeptPercentage: %keptpercentage% -- Cost/Kept Prize: %costperkeptprize. when A good positive attitude never hurts\.
 action var lodgedstring $0 when You have a .* lodged
@@ -470,21 +475,29 @@ SACKLOOTMATS:
   }
   gosub TAPADJECTIVE $lefthand
   echo adjtap: %adjtap
-  if contains("%commonmats", "|%adjtap|") then
+  if (contains("%commonmats", "|%adjtap|")) then
   {
     put #echo >Log [%scripttag] Dumping $lefthand - common.
     gosub DUMPITEM my %shorttap
   }
   else
   {
-    put #echo >Log Yellow [%scripttag] Found $lefthand!
-    if (("deedmaterials" = "YES") && (matchre("%lootreceived", "%lootdeedlist"))) then
+    if (contains("%excludemats", "|%adjtap|")) then
     {
-      gosub PUTITEM my %sackname in my %lootstorage
-      gosub GETITEM my packet
-      
+      put #echo >Log [%scripttag] Dumping $lefthand - on excluded list.
+      gosub DUMPITEM my %shorttap
     }
-    gosub PUTITEM my %shorttap in my %lootstorage
+    else
+    { 
+      put #echo >Log Yellow [%scripttag] Found $lefthand!
+      if (("deedmaterials" = "YES") && (matchre("%lootreceived", "%lootdeedlist"))) then
+      {
+        gosub PUTITEM my %sackname in my %lootstorage
+        gosub GETITEM my packet
+        
+      }
+      gosub PUTITEM my %shorttap in my %lootstorage
+    }
   }
   goto SACKLOOT
 
