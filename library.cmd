@@ -8648,7 +8648,7 @@ PVPPREPMAIN:
   matchre PVPPREPP %waitstring
 	matchre RETURN You trace a|You raise your|You raise an|You begin chanting|With rigid|With meditative|With calm|With tense|You mutter|You briskly utter a few sharp words|Darkly gleaming motes of
 	match RETURN As you attempt to prepare the spell, a sense of overwhelming peace washes over you.
-	matchre RETURN You begin to hum|You begin your enchante|The first gentle notes|With a sharp cut to your voice|Low, hummed tones form|You begin to chant a mesmerizing|With a resounding "POP"|You begin to sing, a gentle|Wrapped in winter|You weave a soft|Slow, rich tones|Though softly humming|In a low tone you|The wailing of lost souls|Turning your focus solemnly inward|You hear the slow, rich tones of|as you trace your finger along mana|Images of streaking stars falling from the heavens flash across your vision|With great force, you slap your hands together|You direct your attention toward the heavens|You whistle an intricate sequence|A radiant glow wreathes your hands|A strong wind swirls around you|Glowing geometric patterns arc between|Light withdraws from around you|Calmly reaching out with one hand,|In one fluid motion, you bring your palms|You start frantically flailing your hands|Shadow and light collide wildly around|You gaze skyward and trace the planetary|You spin about wildly, whirling around with a feral|Throwing your head back, you release a savage roar|You gaze at your hands, touching your thumb to each|Accompanied with a flash of light, you clap your hands|Droplets of water coalesce around your fingertips|Turning your head slightly and gazing directly|Inhaling deeply, you adopt a cyclical rhythm in your breaths|You clasp your silvery-white flame shrouded hands together|Focusing intently, you slice seven straight lines through|You exhale softly, your breath flowing into a shimmering cloud|You inhale sharply, invoking the|Steeling your resolve, you draw one hand before you
+	matchre RETURN You begin to hum|You begin your enchante|The first gentle notes|With a sharp cut to your voice|Low, hummed tones form|You begin to chant a mesmerizing|With a resounding "POP"|You begin to sing, a gentle|Wrapped in winter|You weave a soft|Slow, rich tones|Though softly humming|In a low tone you|The wailing of lost souls|Turning your focus solemnly inward|You hear the slow, rich tones of|as you trace your finger along mana|Images of streaking stars falling from the heavens flash across your vision|With great force, you slap your hands together|You direct your attention toward the heavens|You whistle an intricate sequence|A radiant glow wreathes your hands|A strong wind swirls around you|Glowing geometric patterns arc between|Light withdraws from around you|Calmly reaching out with one hand,|In one fluid motion, you bring your palms|You start frantically flailing your hands|Shadow and light collide wildly around|You gaze skyward and trace the planetary|You spin about wildly, whirling around with a feral|Throwing your head back, you release a savage roar|You gaze at your hands, touching your thumb to each|Accompanied with a flash of light, you clap your hands|Droplets of water coalesce around your fingertips|Turning your head slightly and gazing directly|Inhaling deeply, you adopt a cyclical rhythm in your breaths|You clasp your silvery-white flame shrouded hands together|Focusing intently, you slice seven straight lines through|You exhale softly, your breath flowing into a shimmering cloud|You inhale sharply, invoking the|Steeling your resolve, you draw one hand before you|You slice your flattened hand downward from your brow in homage to Drogor|Your expression hardens as the air about you takes on a distinct chill
 	matchre PVPPREPREL you're already preparing|You have already fully prepared|You are already preparing
 	match RETURN Something in the area interferes with your spell preparations.
 	put prep %pvpprepstring
@@ -9195,7 +9195,7 @@ PREPSPELL:
 	matchre PREPBADHEAVYTM You are still too fatigued from your previous efforts to manifest another major feat of offensive magic.
 	matchre RETURN You trace a|You raise your|You raise an|You begin chanting|With rigid|With meditative|With calm|With tense|You mutter|You briskly utter a few sharp words|Darkly gleaming motes of
 	match RETURN As you attempt to prepare the spell, a sense of overwhelming peace washes over you.
-	matchre RETURN You begin to hum|You begin your enchante|The first gentle notes|With a sharp cut to your voice|Low, hummed tones form|You begin to chant a mesmerizing|With a resounding "POP"|You begin to sing, a gentle|Wrapped in winter|You weave a soft|Slow, rich tones|Though softly humming|In a low tone you|The wailing of lost souls|Turning your focus solemnly inward|You hear the slow, rich tones of|as you trace your finger along mana|Images of streaking stars falling from the heavens flash across your vision|With great force, you slap your hands together|You direct your attention toward the heavens|You whistle an intricate sequence|A radiant glow wreathes your hands|A strong wind swirls around you|Glowing geometric patterns arc between|Light withdraws from around you|Calmly reaching out with one hand,|In one fluid motion, you bring your palms|You start frantically flailing your hands|Shadow and light collide wildly around|You gaze skyward and trace the planetary|You spin about wildly, whirling around with a feral|Throwing your head back, you release a savage roar|You gaze at your hands, touching your thumb to each|Accompanied with a flash of light, you clap your hands|Droplets of water coalesce around your fingertips|Turning your head slightly and gazing directly|Inhaling deeply, you adopt a cyclical rhythm in your breaths|You clasp your silvery-white flame shrouded hands together|Focusing intently, you slice seven straight lines through|You exhale softly, your breath flowing into a shimmering cloud|You inhale sharply, invoking the|Meditating on the stillness of the deep ocean,|Steeling your resolve, you draw one hand before you, 
+	matchre RETURN You begin to hum|You begin your enchante|The first gentle notes|With a sharp cut to your voice|Low, hummed tones form|You begin to chant a mesmerizing|With a resounding "POP"|You begin to sing, a gentle|Wrapped in winter|You weave a soft|Slow, rich tones|Though softly humming|In a low tone you|The wailing of lost souls|Turning your focus solemnly inward|You hear the slow, rich tones of|as you trace your finger along mana|Images of streaking stars falling from the heavens flash across your vision|With great force, you slap your hands together|You direct your attention toward the heavens|You whistle an intricate sequence|A radiant glow wreathes your hands|A strong wind swirls around you|Glowing geometric patterns arc between|Light withdraws from around you|Calmly reaching out with one hand,|In one fluid motion, you bring your palms|You start frantically flailing your hands|Shadow and light collide wildly around|You gaze skyward and trace the planetary|You spin about wildly, whirling around with a feral|Throwing your head back, you release a savage roar|You gaze at your hands, touching your thumb to each|Accompanied with a flash of light, you clap your hands|Droplets of water coalesce around your fingertips|Turning your head slightly and gazing directly|Inhaling deeply, you adopt a cyclical rhythm in your breaths|You clasp your silvery-white flame shrouded hands together|Focusing intently, you slice seven straight lines through|You exhale softly, your breath flowing into a shimmering cloud|You inhale sharply, invoking the|Meditating on the stillness of the deep ocean,|Steeling your resolve, you draw one hand before you,|You slice your flattened hand downward from your brow in homage to Drogor|Your expression hardens as the air about you takes on a distinct chill
 	matchre PREPREL you're already preparing|You have already fully prepared|You are already preparing
 	match SPELLCANCEL Something in the area interferes with your spell preparations.
 	match SPELLCANCEL As quickly as you form the spell pattern in your mind it slips away from you again.
@@ -10658,7 +10658,7 @@ BARSGET:
 
 
 SCROLLGET:
-  if matchre("$roomobjs", "(\w+ )(?<!page of )(?<!fetid antelope )\b(%scrolls)\b(,|\.| and)") then
+  if matchre("$roomobjs", "(\S+ )(?<!page of )(?<!fetid antelope )\b(%scrolls)\b(,|\.| and)") then
   {
     var foundscroll $1$2
     echo foundscroll: %foundscroll
@@ -10682,7 +10682,7 @@ RUNEGET:
     if ("%lootalerts" = "YES") then put #echo >$alertwindow Yellow [Treasure]: Found a runestone - %foundrune! 
     gosub PUTITEM my %foundrune in my %lootstorage
   }
-  if matchre("$roomobjs", ".*(?<!page of )(?<!fetid antelope )\b(%scrolls)\b(,|\.| and)") then goto SCROLLGET
+  if (matchre("$roomobjs", "(\brunestone\b)(,|\.| and| marked with)")) then goto RUNEGET
   return
 
 SKINNINGP:
@@ -10961,7 +10961,7 @@ BOXLOOTCHECK:
 	#matchre stow_Gear (gear|\bbolt\b|\bnut\b|glarmencoupler|spangleflange|rackensprocket|flarmencrank)
 	matchre BOXLOOTGETMAP (map|treasure map|Treasure map)
   matchre BOXLOOTGETMISC (nugget|ingot|(?!bar of)\bbar\b|jadeite|kyanite)
-  if ("%collectscroll" = "YES") then matchre BOXLOOTGETSCROLL (bark|parchment|\bdira\b|papyrus|papyrus roll|tablet|vellum|\bscroll\b|\broll\b|ostracon|leaf|\brune\b)
+  if ("%collectscroll" = "YES") then matchre BOXLOOTGETSCROLL (%scrolls)
   if ("%collectrune" = "YES") then matchre BOXLOOTGETRUNE (\brunestone\b)
   #matchre BOXLOOTFINAL In the .* you see (.*)\.
   matchre RETURN In the .* you see (.*)\.
@@ -12993,7 +12993,7 @@ INSTDRYP:
   pause
 INSTDRY:
   matchre INSTDRYP %waitstring
-  matchre RETURN is not in need of drying.
+  matchre RETURN ^.*(is|are) not in need of drying\.
   match INSTDRYNONE You must be holding
   matchre INSTWRING Your cloth absorbs the water without too much trouble, but remains very wet afterwards.|Using your cloth, you expertly drain|You stare at your|Your cloth is sopping wet!
   match RETURN You're a bit too injured to be attempting something like that.
@@ -14017,7 +14017,7 @@ LOOKPINP:
 LOOKPIN:
   matchre LOOKPINP %waitstring
   matchre GOODPIN A thin layer of dust|Traces of the anloral's|The characteristic soft blue hue|Unsightly fingers of dirt have conquered
-  match RETURN It is clean,
+  matchre RETURN It is clean,|You see nothing unusual.
   put look my %anloralpinitem
   matchwait
 

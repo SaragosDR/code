@@ -105,6 +105,11 @@ action put #echo >$alertwindow Yellow [Justice]: Charged with endangering the pu
 
 action (arrest) var arrested 1; goto ARRESTED when ^Before you really realize .* you are marched off.|wrestle you to the ground, bind you in chains, and drag you off to jail|ushered to a cell, the door opened just long enough for you to be shoved inside|\[Guard House, Jail Cell\]|^The guard looks you over.* and leads you firmly off to jail|A sparkling cloud of silver motes envelops your body like a mist of stars|Although your head is still ringing from the assault|The sentinel brings you to the jail|^You slowly wake up again to find that all your belongings have been stripped
 
+action (arrest) var arrested 1; goto ARRESTED when ^The Shard sentinel stares at you for a long moment, then shouts "Criminal!" and charges straight at you!  Turning left and then right, you realize that you're completely trapped by the sentinel's swift movements.
+#action (arrest) var arrested 1; goto ARRESTED when With precise, calculated actions, the Shard sentinel locks your hands behind your back with a pair of manacles and marches you off to the Great Tower.
+#The sentinel brings you to the jail, where several companions aid to hold you down and strip you of all your possessions.  They are placed in a sack under the watchful eye of the jail warden, and then you are ushered to a cell, the door opened just long enough for you to be shoved inside.
+
+
 action var justice 1 when After assessing the area, you think local law enforcement keeps an eye on what's going on here.
 action var justice 1 when After assessing the area, you believe there is some kind of unusual law enforcement in this area.
 action var justice 0 when You're fairly certain this area is lawless and unsafe.
@@ -8159,7 +8164,7 @@ BURGLEPAWNLOGIC:
   eval burglelootlistnum count("%burglelootlist", "|")
   put #echo Yellow burglelootlist: %burglelootlist
   echo burglelootlistnum: %burglelootlistnum
-  if (%pawnshop = "none") then var burglepawnsold -2
+  if ("%pawnshop" = "none") then var burglepawnsold -2
   else
   {
     if ("%sleepontravel" = "YES") then gosub DEEPSLEEP
@@ -8460,20 +8465,25 @@ BURGLEKEEPLISTCHECK:
 
 ARRESTED:
   action (arrest) off
+  send script abort travel.cmd
+  
   if ("$zoneid" = "1") then var arresttown Crossing
-  #if ("$zoneid" = "67") then var arresttown Leth
-  #if ("$zoneid" = "67") then var arresttown Riverhaven
+  if ("$zoneid" = "61") then var arresttown Leth
+  if ("$zoneid" = "30") then var arresttown Riverhaven
+  if ("$zoneid" = "34a") then var arresttown Rossman's Landing
+  if ("$zoneid" = "35") then var arresttown Throne City
   if ("$zoneid" = "42") then var arresttown Therenborough
-  #if ("$zoneid" = "67") then var arresttown Fornsted
-  #if ("$zoneid" = "67") then var arresttown Throne City
+  if ("$zoneid" = "47") then var arresttown Muspar'i
   if ("$zoneid" = "67") then var arresttown Shard
   if ("$zoneid" = "116") then var arresttown Hibarnhvidar
   if ("$zoneid" = "127") then var arresttown Boar Clan
+  if ("$zoneid" = "150") then var arresttown Fang Cove
   put #echo >$alertwindow Yellow [Justice]: Arrested in %arresttown!
   if ("%arrestaction" = "logout") then
   {
     put #echo >$alertwindow Yellow You were arrested!  Logging out!
     put quit
+    send script abort
     exit
   }
   if (%arrested = 1) then
