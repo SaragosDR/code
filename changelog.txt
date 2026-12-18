@@ -1,5 +1,21 @@
 Finding items in boxes.
 
+
+12/17/2026
+Updated scripts: train, library, set
+Rewrite of Osrel Meraud-related code.  Buffing and maintaining OM buffs should be functional now.
+Separated runestone collection into two variables - CollectGroundRune for ground runes, and CollectBoxRune for box runes, since they're very different things.  CollectGroundRune defaults to NO, CollectBoxRune defaults to YES.  This should overwrite any previous settings.
+
+
+12/09/2026
+Updated scripts: train, library
+Improvements to arrest recognition and mechanics.
+Added some additional spell preps.
+
+11/11/2026
+Updated Scripts: hecatch
+Stability updates to HECatch and changed it so that it now uses the LootStorage variable as well.
+
 11/11/2026
 Updated Scripts: train, library, set, transfer, helibrary, hezasele, hegortik
 Regular:

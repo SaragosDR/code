@@ -300,7 +300,9 @@ VARCHECKS:
   if !matchre("$lootalldead", "\b(YES|NO)\b") then put #var lootalldead NO
   if !matchre("$collectcoin", "\b(YES|NO)\b") then put #var collectcoin YES
   if !matchre("$collectscroll", "\b(YES|NO)\b") then put #var collectscroll YES
-  if (!matchre("$collectrune", "\b(YES|NO)\b")) then put #var collectrune YES
+  if (def(collectrune)) then put #unvar collectrune
+  if (!matchre("$collectgroundrune", "\b(YES|NO)\b")) then put #var collectrune NO
+  if (!matchre("$collectboxrune", "\b(YES|NO)\b")) then put #var collectboxrune YES
   if !matchre("$collectmaps", "\b(YES|NO)\b") then put #var collectmaps YES
   if !matchre("$collectnuggets", "\b(YES|NO)\b") then put #var collectnuggets YES
   if !matchre("$collectbars", "\b(YES|NO)\b") then put #var collectbars YES
@@ -970,6 +972,38 @@ VARCHECKS:
   if !matchre("$hyhcast", "\b(coz|male|male offense|male defense)\b") then put #var hyhcast male
   if !matchre("$sapcast", "\b(augmentation|utility|warding|debilitation)\b") then put #var sapcast augmentation
   if !matchre("$osrelmeraud", "\b(YES|NO)\b") then put #var osrelmeraud NO
+  if !def(ombuff1) then put #var ombuff1 pom
+  if (!def(ombuff1mana)) then put #var ombuff1mana 0
+  if ($ombuff1mana >= 0) then
+  else put #var ombuff1mana 100
+  if !def(ombuff2) then put #var ombuff2 sl
+  if (!def(ombuff2mana)) then put #var ombuff2mana 0
+  if ($ombuff2mana >= 0) then
+  else put #var ombuff2mana 100
+  if !def(ombuff3) then put #var ombuff3 dr
+  if (!def(ombuff3mana)) then put #var ombuff3mana 0
+  if ($ombuff3mana >= 0) then
+  else put #var ombuff3mana 100
+  if !def(ombuff4) then put #var ombuff4 halo
+  if (!def(ombuff4mana)) then put #var ombuff4mana 0
+  if ($ombuff4mana >= 0) then
+  else put #var ombuff4mana 100
+  if !def(ombuff5) then put #var ombuff5 mf
+  if (!def(ombuff5mana)) then put #var ombuff5mana 0
+  if ($ombuff5mana >= 0) then
+  else put #var ombuff5mana 100
+  if !def(ombuff6) then put #var ombuff6 sos
+  if (!def(ombuff6mana)) then put #var ombuff6mana 0
+  if ($ombuff6mana >= 0) then
+  else put #var ombuff6mana 100
+  if !def(ombuff7) then put #var ombuff7 pfe
+  if (!def(ombuff7mana)) then put #var ombuff7mana 0
+  if ($ombuff7mana >= 0) then
+  else put #var ombuff7mana 100
+  if !def(ombuff8) then put #var ombuff8 auspice
+  if (!def(ombuff8mana)) then put #var ombuff8mana 0
+  if ($ombuff8mana >= 0) then
+  else put #var ombuff8mana 100
   if ($ommana >= 30) then
   else put #var ommana 30
   if (!def(ombuffnum)) then put #var ombuffnum 0
@@ -10962,7 +10996,7 @@ BOXLOOTCHECK:
 	matchre BOXLOOTGETMAP (map|treasure map|Treasure map)
   matchre BOXLOOTGETMISC (nugget|ingot|(?!bar of)\bbar\b|jadeite|kyanite)
   if ("%collectscroll" = "YES") then matchre BOXLOOTGETSCROLL (%scrolls)
-  if ("%collectrune" = "YES") then matchre BOXLOOTGETRUNE (\brunestone\b)
+  if ("%collectboxrune" = "YES") then matchre BOXLOOTGETRUNE (\brunestone\b)
   #matchre BOXLOOTFINAL In the .* you see (.*)\.
   matchre RETURN In the .* you see (.*)\.
   matchre RETURN There is nothing in there\.|I could not find what you were referring to\.

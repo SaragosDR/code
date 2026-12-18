@@ -1410,8 +1410,7 @@ CLERICONLY:
   var hyhcast $hyhcast
   var sapcast $sapcast
   var osrelmeraud $osrelmeraud
-  var omprepmana $omprepmana
-  var omaddmana $omaddmana
+  var ommana $ommana
   var ombuffnum $ombuffnum
   var ombuff1 $ombuff1
   var ombuff2 $ombuff2
@@ -1421,6 +1420,14 @@ CLERICONLY:
   var ombuff6 $ombuff6
   var ombuff7 $ombuff7
   var ombuff8 $ombuff8
+  var ombuff1mana $ombuff1mana
+  var ombuff2mana $ombuff2mana
+  var ombuff3mana $ombuff3mana
+  var ombuff4mana $ombuff4mana
+  var ombuff5mana $ombuff5mana
+  var ombuff6mana $ombuff6mana
+  var ombuff7mana $ombuff7mana
+  var ombuff8mana $ombuff8mana
   var spellvarscount 0
   var devotion -1
   gosub OMSPELLVARSLOOP
@@ -4078,7 +4085,8 @@ MAINVARLOAD:
   var collectboxes $collectboxes
   var collectcoin $collectcoin
   var collectscroll $collectscroll
-  var collectrune $collectrune
+  var collectgroundrune $collectgroundrune
+  var collectboxrune $collectboxrune
   var collectmaps $collectmaps
   var collectnuggets $collectnuggets
   var collectbars $collectbars
@@ -5543,6 +5551,19 @@ SPELLADJUST:
 BUFFADJUST:
   var counter 0
   gosub BUFFADJUSTLOOP
+  ##CLERIC
+  if ("%osrelmeraud" = "YES") then
+  {
+    gosub BUFFADJUSTLOGIC om %ommana ommana
+    if (%ombuffnum > 0) then gosub BUFFADJUSTLOGIC %ombuff1 %ombuff1mana ombuff1mana
+    if (%ombuffnum > 1) then gosub BUFFADJUSTLOGIC %ombuff2 %ombuff2mana ombuff2mana
+    if (%ombuffnum > 2) then gosub BUFFADJUSTLOGIC %ombuff3 %ombuff3mana ombuff3mana
+    if (%ombuffnum > 3) then gosub BUFFADJUSTLOGIC %ombuff4 %ombuff4mana ombuff4mana
+    if (%ombuffnum > 4) then gosub BUFFADJUSTLOGIC %ombuff5 %ombuff5mana ombuff5mana
+    if (%ombuffnum > 5) then gosub BUFFADJUSTLOGIC %ombuff6 %ombuff6mana ombuff6mana
+    if (%ombuffnum > 6) then gosub BUFFADJUSTLOGIC %ombuff7 %ombuff7mana ombuff7mana
+    if (%ombuffnum > 7) then gosub BUFFADJUSTLOGIC %ombuff8 %ombuff8mana ombuff8mana
+  }
   #MM
   if ("%piercinggaze" = "YES") then
   {
@@ -5574,6 +5595,8 @@ BUFFADJUSTLOGIC:
   var adjustspellmana $2
   var adjustspellmanavar $3
   gosub SPELLSTATCHECK %adjustspell
+  #echo adjustspell: %adjustspell____spellcapmana: %spellcapmana
+  #echo adjustspellmana: %adjustspellmana
   if (%adjustspellmana < %spellcapmana) then
   {
     gosub DISCERN %adjustspell
@@ -5668,6 +5691,7 @@ BUFFINGONLYLOOP:
   #OM   
   if ("%osrelmeraud" = "YES") then
   {
+  
     if (%casting != 1) then
     {
       gosub OMLOGIC
@@ -11166,8 +11190,6 @@ SPELLVARRESET:
       put #var %spellvar.duration 0
     }
   }
-  if ("%noumena" = "YES") then put #var SpellTimer.Noumena.active 0
-  if ("%finesse" = "YES") then put #var SpellTimer.Finesse.active 0
   if ("%meditatestaunch" = "YES") then put #var SpellTimer.Staunch.active 0
   #CYCLICS
   if ("%cyclic" = "YES") then
@@ -11219,9 +11241,12 @@ SPELLVARRESET:
     {
       put #var SpellTimer.OsrelMeraud.active 0
       put #var SpellTimer.OsrelMeraud.duration 0
+      var resettype ombuff
+      var resetcount 1
+      gosub SPELLVARRESETLOOP
     }
   }
-  if "$guild" = "Empath" then
+  if ("$guild" = "Empath") then
   {
     if ("%absolution" = "YES") then
     {
@@ -11249,7 +11274,7 @@ SPELLVARRESET:
       put #var SpellTimer.Regenerate.duration 0
     }
   }
-  if "$guild" = "Moon Mage" then
+  if ("$guild" = "Moon Mage") then
   {
     if ("%piercinggaze" = "YES") then
     {
@@ -11257,7 +11282,7 @@ SPELLVARRESET:
       put #var SpellTimer.PiercingGaze.duration 0
     }
   }
-  if "$guild" = "Necromancer" then
+  if ("$guild" = "Necromancer") then
   {
     if ("%riteofgrace" = "YES") then
     {
@@ -11270,7 +11295,7 @@ SPELLVARRESET:
       put #var SpellTimer.SiphonVitality.duration 0    
     }
   }
-  if "$guild" = "Trader" then
+  if ("$guild" = "Trader") then
   {
     if ("%noumena" = "YES") then
     {

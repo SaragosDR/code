@@ -801,7 +801,14 @@ SET:
     if tolower("%1") = "ombuff6" then goto OMBUFFSET
     if tolower("%1") = "ombuff7" then goto OMBUFFSET
     if tolower("%1") = "ombuff8" then goto OMBUFFSET
-
+    if tolower("%1") = "ombuff1mana" then goto TEXTSET
+    if tolower("%1") = "ombuff2mana" then goto TEXTSET
+    if tolower("%1") = "ombuff3mana" then goto TEXTSET
+    if tolower("%1") = "ombuff4mana" then goto TEXTSET
+    if tolower("%1") = "ombuff5mana" then goto TEXTSET
+    if tolower("%1") = "ombuff6mana" then goto TEXTSET
+    if tolower("%1") = "ombuff7mana" then goto TEXTSET
+    if tolower("%1") = "ombuff8mana" then goto TEXTSET
     if tolower("%1") = "astro" then goto YESNOSET
     if tolower("%1") = "astrotimer" then goto TEXTSET
     if tolower("%1") = "predictiontool" then
@@ -992,7 +999,8 @@ SET:
     if tolower("%1") = "collectboxes" then goto YESNOSET
     if tolower("%1") = "collectcoin" then goto YESNOSET
     if tolower("%1") = "collectscroll" then goto YESNOSET
-    if tolower("%1") = "collectrune" then goto YESNOSET
+    if tolower("%1") = "collectgroundrune" then goto YESNOSET
+    if tolower("%1") = "collectboxrune" then goto YESNOSET
     if tolower("%1") = "collectmaps" then goto YESNOSET
     if tolower("%1") = "collectnuggets" then goto YESNOSET
     if tolower("%1") = "collectbars" then goto YESNOSET
@@ -1943,7 +1951,7 @@ OMBUFFSET:
   eval input tolower("%2") 
   if matchre("%input", "%ombuffs") then
   { 
-    put #var m$varset%setvar %input
+    put #var %setvar %input
     put #var save
     goto VARDISPLAY
   }
@@ -2407,7 +2415,8 @@ DISPLAYCOMBAT:
 	gosub OUTPUT CollectGem CollectNuggets
   gosub OUTPUT CollectBars CollectMaterials
 	gosub OUTPUT CollectMaps CollectScroll
-	gosub OUTPUT CollectRune SaveGwethStones
+	gosub OUTPUT CollectGroundRune CollectBoxRune
+	gosub OUTPUT SaveGwethStones
 	gosub OUTPUT MiscKeepList (list of loot items to be kept, separated by the | character)
 	gosub OUTPUT SkinAfterLock
   gosub OUTPUT DropSkins
@@ -2793,7 +2802,7 @@ DISPLAYGUILD:
   if (%buffloop >= 1) then
   {  
     if (%buffloop > $ombuffnum) then return
-    gosub OUTPUT OMBuff%buffloop
+    gosub OUTPUT OMBuff%buffloop OMBuff%buffloopMana
     math buffloop add 1
     goto DISPLAYGUILD
   }
