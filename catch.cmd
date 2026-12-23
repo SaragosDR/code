@@ -1,6 +1,7 @@
 include library.cmd
 include helibrary.cmd
 
+var critterlist 0
 if ("$zoneid" = "599q") then
 {
   var critterlist marionette|puppet|doll|effigy|figurine 
@@ -11,7 +12,7 @@ if ("$zoneid" = "599q") then
   var bucketroom 6000
   var bucketitem barrel
 }
-if ("$zoneid" = "600") then
+if (("$zoneid" = "600") || ("$zoneid" = "600f")) then
 {
   var critterlist spriggan|gremlin|sprite|boggle|welkin
   var critterrooms 28|29|30|31|32|33|34
@@ -19,7 +20,7 @@ if ("$zoneid" = "600") then
   var shrinename worktable
   var bucketroom 0
 }
-if ("$zoneid" = "612") then
+if (("$zoneid" = "610") || ("$zoneid" = "612") || ("$zoneid" = "612f") || ("$zoneid" = "62022")) then
 {
   var critterlist shark|tigerfish|barracuda|piranha|bloodfish
   var critterrooms 56|57|58|59|60|61|62|63|64|48|41|42|43|44|45|46|47|48|53
@@ -28,8 +29,14 @@ if ("$zoneid" = "612") then
   var bucketroom 0
 }
 
+if ("%critterlist" = "0") then
+{
+  put #echo Yellow Zone not detected!  Check your maps!  Exiting.
+  exit
+}
+
 eval roomcount count("%critterrooms", "|")
-var storage $gamestorage
+var storage $lootstorage
 
 action goto END when ^Without warning, .* spontaneously combusts!  Ack!
 action put #echo >Log Yellow Caught one!  Won $1. when The helper places (.*) in your hand\.
